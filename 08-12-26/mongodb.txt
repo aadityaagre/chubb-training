@@ -1,0 +1,62 @@
+use employeedb
+
+db.createCollection('employees')
+
+db.employees.insertOne()
+
+db.employees.insertMany()
+
+db.employees.find()
+
+db.employees.findOne({ employeeId: 103 })
+
+db.employees.find({ department: 'IT' })
+
+db.employees.find({
+	salary: { $gt: 60000 }
+})
+
+db.employees.find({
+	salary: { $gte: 45000, $lte: 75000 }
+})
+
+db.employees.find({
+	department: 'IT',
+	city: 'Hyderabad'
+})
+
+db.employees.find({
+	$or: [
+		{ department: 'IT' },
+		{ department: 'Finance' }
+	]
+})
+
+db.employees.find(
+	{},
+	{ name: 1, salary: 1, _id: 0 }
+)
+
+db.employees.find().sort({ salary: -1 })
+
+db.employees.find().sort({ salary: -1 }).limit(3)
+
+db.employees.countDocuments()
+
+db.employees.countDocuments({
+	department: 'IT'
+})
+
+db.employees.updateOne(
+	{ employeeId: 101 },
+	{ $set: { salary: 70000 } }
+)
+
+db.employees.updateMany(
+	{ department: 'IT' },
+	{ $mul: { salary: 1.10 } }
+)
+
+db.employees.deleteOne({
+	employeeId: 105
+})

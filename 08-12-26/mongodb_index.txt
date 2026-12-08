@@ -1,0 +1,32 @@
+use IndexDemoDB
+
+db.createCollection("employees")
+
+for (let i = 1; i <= 100000; i += 1000) {
+    let employees = [];
+    for (let j = i; j < i + 1000; j++) {
+        employees.push({
+            employeeId: j,
+            name: "Employee" + j,
+            email: "employee" + j + "@example.com",
+            department: ["IT", "HR", "Finance", "Sales"][j % 4],
+            salary: 30000 + (j % 70000),
+            city: ["Hyderabad", "Mumbai", "Delhi"][j % 3]
+        });
+    }
+    db.employees.insertMany(employees);
+}
+
+db.employees.countDocuments()
+
+db.employees.getIndexes()
+
+db.employees.find({
+  email: "employee75000@example.com"
+}).explain("executionStats")
+
+db.employees.createIndex({ email: 1 })
+
+db.employees.find({
+  email: "employee75000@example.com"
+}).explain("executionStats").executionStats
