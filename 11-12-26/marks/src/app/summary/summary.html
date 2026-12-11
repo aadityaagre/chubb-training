@@ -1,0 +1,10 @@
+<section>
+    <h3>Result Summary</h3>
+
+    <hr />
+
+    <div><span>Student Name</span> <span>{{ name() }}</span></div>
+    <div><span>Total Marks</span> <strong>{{ marks().mathematics + marks().science + marks().english }} / 300</strong></div>
+    <div><span>Percentage</span> <strong>{{ ((marks().mathematics + marks().science + marks().english) / 3).toFixed(2) }}%</strong></div>
+    <div><span>Result</span> <strong [style.color]="(marks().mathematics + marks().science + marks().english) / 3 >= 40 ? 'green' : 'red'">{{ (marks().mathematics + marks().science + marks().english) / 3 >= 40 ? 'PASS' : 'FAIL' }}</strong></div>
+</section>

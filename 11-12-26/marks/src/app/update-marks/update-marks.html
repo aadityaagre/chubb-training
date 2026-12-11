@@ -1,0 +1,9 @@
+<section>    
+    <h3>Update Marks</h3>
+
+    <hr />
+
+    <div><strong>Mathematics</strong> <div><button (click)="decMarks('mathematics')">-</button><input type="text" [value]="marks().mathematics" (input)="updateMarks('mathematics', $event)"><button (click)="incMarks('mathematics')">+</button></div></div>
+    <div><strong>Science</strong> <div><button (click)="decMarks('science')">-</button><input type="text" [value]="marks().science" (input)="updateMarks('science', $event)"><button (click)="incMarks('science')">+</button></div></div>
+    <div><strong>English</strong> <div><button (click)="decMarks('english')">-</button><input type="text" [value]="marks().english" (input)="updateMarks('english', $event)"><button (click)="incMarks('english')">+</button></div></div>
+</section>

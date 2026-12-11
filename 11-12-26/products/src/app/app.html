@@ -1,0 +1,58 @@
+<h1>Products</h1>
+
+<button (click)="showProducts = !showProducts">{{ showProducts ? 'Hide Products' : 'Show Products' }}</button>
+<button (click)="products = []">Clear All Products</button>
+
+@if(showProducts) {
+  <table>
+    @if(products.length > 0) {
+      <tr>
+        <th>S. No.</th>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    }
+
+    @for(product of products; track product.id) {
+      <tr>
+        <td>{{ $index + 1 }}</td>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }}</td>
+        <td>{{ product.stock }}</td>
+        <td>{{ product.stock > 0 ? (product.stock <= 5 ? 'Low Stock' : 'In Stock') : 'Out of Stock' }}</td>
+        <td><button (click)="products = products.filter(p => p.id !== product.id)">Remove</button></td>
+      </tr>
+    } @empty {
+      <tr>
+        <td style="width: 200px;">No products available</td>
+      </tr>
+    }
+
+  </table>
+}
+
+<hr />
+
+<button (click)="category = 'electronics'">Electronics</button>
+<button (click)="category = 'accessories'">Accessories</button>
+<button (click)="category = 'furniture'">Furniture</button>
+
+@switch(category) {
+  @case('electronics') {
+    <p>Electronics category</p>
+  }
+  @case('accessories') {
+    <p>Accessories category</p>
+  }
+  @case('furniture') {
+    <p>Furniture category</p>
+  }
+  @default {
+    <p>No category selected</p>
+  }
+}

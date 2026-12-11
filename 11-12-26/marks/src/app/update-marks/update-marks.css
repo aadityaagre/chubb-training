@@ -1,0 +1,47 @@
+section {
+    border: 1px solid gray;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 20px 0;
+}
+
+h3 {
+    margin: 0;
+}
+
+div {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+    align-items: center;
+}
+
+div div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+div div input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 5px 10px;
+}
+
+div div button {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+div div button:hover {
+    background-color: #f0f0f0;
+}
+
+div div button:active {
+    background-color: #e0e0e0;
+}

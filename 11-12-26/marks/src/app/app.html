@@ -1,0 +1,5 @@
+<div>
+  <h1>Students Marks Management</h1>
+  <app-summary [marks]="marks" [name]="name"></app-summary>
+  <app-update-marks [marks]="marks" (marksChanged) = "updateMarks($event)"></app-update-marks>
+</div>
