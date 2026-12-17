@@ -1,0 +1,14 @@
+<nav>
+  <a routerLink="/home" routerLinkActive="active">Home</a>
+  <a routerLink="/about-us" routerLinkActive="active">About Us</a>
+  <a routerLink="/products" routerLinkActive="active">Products</a>
+  <a routerLink="/contact-us" routerLinkActive="active">Contact Us</a>
+  <input type="text" placeholder="Search..." (keyup.enter)="search($event)" />
+  <a routerLink="/cart" routerLinkActive="active">Cart
+    @if(!cartActive()) {
+      <sup><strong> {{ cartService.getTotalItems() }}</strong></sup>
+    }
+  </a>
+</nav>
+
+<router-outlet></router-outlet>

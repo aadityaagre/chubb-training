@@ -1,0 +1,26 @@
+<h1>Contact Us</h1>
+
+<form #cf="ngForm" (ngSubmit)="submitForm(cf)">
+  <label for="name">Name</label>
+  <input type="text" #name="ngModel" [(ngModel)]="contactForm.name" name="name" required>
+
+  @if(name.invalid && name.touched) {
+    <p>Name is required.</p>
+  }
+
+  <label for="email">Email</label>
+  <input type="email" #mail="ngModel" [(ngModel)]="contactForm.email" name="email" required email>
+
+  @if(mail.invalid && mail.touched) {
+    <p>Email is required and must be valid.</p>
+  }
+
+  <label for="message">Message</label>
+  <textarea #msg="ngModel" [(ngModel)]="contactForm.message" name="message" required minlength="10"></textarea>
+  
+  @if(msg.invalid && msg.touched) {
+    <p>Message is required and must be at least 10 characters long.</p>
+  }
+
+  <button type="submit" [disabled]="!cf.valid">Submit</button>
+</form>

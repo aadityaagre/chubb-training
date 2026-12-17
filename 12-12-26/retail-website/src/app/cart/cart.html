@@ -1,0 +1,27 @@
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+    </tr>
+
+    @for(cartItem of cartItems; track cartItem[0]) {
+        <tr>
+            <td>{{ productsRepo.getProduct(cartItem[0]).id }}</td>
+            <td>{{ productsRepo.getProduct(cartItem[0]).name }}</td>
+            <td>{{ productsRepo.getProduct(cartItem[0]).discountedPrice.toLocaleString('en-IN', { style: 'currency', currency: 'INR' }) }}</td>
+            <td>{{ cartItem[1] }}</td>
+        </tr>
+    } @empty {
+        <tr>
+            <td colspan="4">Your cart is empty.</td>
+        </tr>
+    }
+</table>
+
+ <br /><br />
+
+ <h3>Total: {{ total.toLocaleString('en-IN', { style: 'currency', currency: 'INR' }) }}</h3>
+ <button (click)="resetCart()">Clear Cart</button>
+ <button>Proceed to Checkout</button>

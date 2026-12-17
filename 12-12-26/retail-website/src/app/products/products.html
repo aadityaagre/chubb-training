@@ -1,0 +1,40 @@
+@for(product of filteredProducts(); track product.id) {
+    <div>
+        <h3>{{ product.brand }}</h3>
+        <h2>{{ product.name }}</h2>
+        <h5>{{ product.category }}</h5>
+        <p>{{ product.description }}</p>
+
+        @if(product.price !== product.discountedPrice) {
+            <span [style.textDecoration]="'line-through'">{{ product.price.toLocaleString('en-IN', {
+                style: 'currency',
+                currency: 'INR'
+            }) }}
+            </span>
+        } @else {
+            <span [style.color]="'green'">{{ product.price.toLocaleString('en-IN', {
+                style: 'currency',
+                currency: 'INR'
+            }) }}
+            </span>
+        }
+
+        @if(product.price !== product.discountedPrice) {
+            <span [style.color]="'green'">{{ product.discountedPrice.toLocaleString('en-IN', {
+                style: 'currency',
+                currency: 'INR'
+            }) }}
+            </span>
+        }
+        <p>Expected Delivery: {{ product.estimatedDelivery.toLocaleDateString('en-IN') }}</p>
+        @if(cartService.getQuantity(product.id) === 0) {
+            <button (click)="cartService.addToCart(product.id)">Add to Cart</button>
+        } @else {
+            <button (click)="cartService.removeFromCart(product.id)">-</button>
+            <span><strong>{{ cartService.getQuantity(product.id) }}</strong></span>
+            <button (click)="cartService.addToCart(product.id)">+</button>
+        }
+    </div>
+} @empty {
+    <h4>No products found.</h4>
+}

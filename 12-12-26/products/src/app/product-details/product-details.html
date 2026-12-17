@@ -1,0 +1,13 @@
+<div>
+    <h1>{{ product.name }}</h1>
+    <i>{{ product.category }}</i>
+
+    <hr />
+
+    <p>{{ product.description }}</p>
+    <p><span>{{ product.price.toLocaleString('en-IN', { style: 'currency', currency: 'INR' }) }}</span></p>
+    <p><strong>Stock:</strong> {{ product.stock }}</p>
+    <p><strong>Rating:</strong> {{ product.rating }}</p>
+
+    <button routerLink="/">Go Back</button>
+</div>

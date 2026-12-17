@@ -1,0 +1,44 @@
+nav {
+    display: flex;
+    justify-content: space-around;
+    background-color: #007bff;
+}
+
+nav a {
+    margin: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: transparent;
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background-color: #0056b3;
+    border-radius: 10px;
+}
+
+nav a.active {
+    background-color: #004794;
+    border: 1px solid white;
+    border-radius: 10px;
+}
+
+nav a.active:hover {
+    background-color: #004794;
+}
+
+nav input {
+    margin: 1rem;
+    padding: 0.5rem 1rem;
+    border: 2px solid white;
+    border-radius: 10px;
+}
+
+nav input:focus {
+    outline: none;
+    border-color: white;
+}
+
+sup {
+    color: #004794;
+}
