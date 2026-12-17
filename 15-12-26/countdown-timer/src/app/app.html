@@ -1,0 +1,19 @@
+<div>
+  <h3>Countdown Timer</h3>
+  
+  <h1>{{ floor(counter() / 60) | number:'2.0-0' }}:{{ counter() % 60 | number:'2.0' }}</h1>
+  
+  <p>
+    @if (status() === 'running') {
+      Timer is running
+    } @else {
+      Ready to start
+    }
+  </p>
+
+  <div>
+    <button (click)="startTimer()" [style.backgroundColor]="'green'">Start Timer</button> 
+    <button (click)="stopTimer()" [style.backgroundColor]="'red'">Stop Timer</button>
+    <button (click)="resetTimer()" [style.backgroundColor]="'blue'">Reset Timer</button>
+  </div>
+</div>

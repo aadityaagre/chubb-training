@@ -1,0 +1,41 @@
+<main>
+  <div class="scoreboard">
+    <h3>Live Cricket Score</h3>
+
+    <h1>{{scoreSubject.value}}</h1>
+    <p>Total Runs</p>
+
+    <div>
+      <button (click)="increaseScore(1)">+1</button>
+      <button (click)="increaseScore(4)">+4</button>
+      <button (click)="increaseScore(6)">+6</button>
+    </div>
+    <button (click)="resetScore()">Reset Score</button>
+  </div>
+
+  <div class="subscribers">
+    <div class="subscriber">
+      <h3>Subscriber 1</h3>
+      <h2>
+        @if(subscribed[0]) {
+          {{score$ | async}}
+        } @else {
+          -
+        }
+      </h2>
+      <button (click)="subscribe(0)">Subscribe</button>
+    </div>
+
+    <div class="subscriber">
+      <h3>Subscriber 2</h3>
+      <h2>
+        @if(subscribed[1]) {
+          {{score$ | async}}
+        } @else {
+          -
+        }
+      </h2>
+      <button (click)="subscribe(1)">Subscribe</button>
+    </div>
+  </div>
+</main>

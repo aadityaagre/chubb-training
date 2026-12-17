@@ -1,0 +1,84 @@
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 50%;
+    margin: 0 auto;
+}
+
+h1, h2 {
+    margin: 0;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+.scoreboard {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    background-color: darkolivegreen;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border-radius: 25px;
+}
+
+.scoreboard button {
+    margin: 5px;
+    padding: 10px 20px;
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.scoreboard button:hover {
+    background-color: white;
+    color: darkolivegreen;
+}
+
+.subscribers {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.subscriber {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    margin: 10px 0; 
+    padding: 20px;
+}
+
+.subscriber button {
+    margin: 20px 0 0 0;
+    padding: 10px 20px;
+    background-color: transparent;
+    color: black;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.subscriber button:hover {
+    background-color: #ccc;
+    color: black;
+}

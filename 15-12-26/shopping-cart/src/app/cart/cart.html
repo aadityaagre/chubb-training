@@ -1,0 +1,8 @@
+<section>  
+    <p>Current Cart Count</p>
+    <h1>{{ cartCount$ | async }}</h1>
+    <div>
+        <button id="remove-button" (click)="cartService.removeProduct()" [disabled]="(cartCount$ | async) === 0">- Remove</button>
+        <button id="add-button" (click)="cartService.addProduct()">+ Add</button>
+    </div>
+</section>

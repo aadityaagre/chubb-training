@@ -1,0 +1,24 @@
+<div>
+    <h3>Subsriber {{ sno() }}</h3>
+    <p>
+        @if(subscribed()) {
+            Subscribed
+        } @else {
+            Not Subscribed
+        }
+    </p>
+    <h2>
+        @if(subscribed()) {
+            {{ cartCount$ | async }}
+        } @else {
+            -
+        }
+    </h2>
+    <button (click)="subscribed.set(!subscribed())">
+        @if(subscribed()) {
+            Unsubscribe
+        } @else {
+            Subscribe
+        }
+    </button>
+</div>
