@@ -1,0 +1,119 @@
+form {
+    margin: 20px;
+    width: 50%;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: aliceblue;
+}
+
+.horiz-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.horiz-flex-item {
+    flex: 1;
+}
+
+h3 {
+    margin: 0;
+    padding: 20px;
+    background-color: #003975;
+    color: white;
+}
+
+h4 {
+    margin: 0;
+}
+
+form > div {
+    padding: 20px;
+}
+
+label {
+    display: block;
+    margin: 10px 0;
+    color: #777;
+    font-weight: bold;
+}
+
+input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.experience-container {
+    margin: 20px 0;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: white;
+}
+
+
+.experience-container button {
+    padding: 10px;
+    border: 1px solid red;
+    border-radius: 10px;
+    background-color: transparent;
+    font-size: 12px;
+    color: red;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.experience-container button:hover {
+    background-color: red;
+    color: white;
+}
+
+#add, #submit {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#add {
+    margin-bottom: 10px;
+    border: 1px solid #003975;
+    border-radius: 10px;
+    background-color: white;
+    color: #003975;
+}
+
+#add:hover {
+    background-color: #003975;
+    color: white;
+}
+
+#submit {
+    border: 1px solid #003975;
+    border-radius: 10px;
+    background-color: #003975;
+    color: white;
+}
+
+#submit:hover {
+    background-color: #001c3a;
+}
+
+#submit:disabled {
+    border: 1px solid #ccc;
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+.summary {
+    margin: 20px 0;
+    font-weight: bold;
+}

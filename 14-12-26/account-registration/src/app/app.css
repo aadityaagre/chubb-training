@@ -1,0 +1,68 @@
+form {
+    margin: 20px;
+    width: 50%;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: aliceblue;
+}
+
+h3 {
+    margin: 0;
+    padding: 20px;
+    background-color: #003975;
+    color: white;
+}
+
+form > div {
+    padding: 20px;
+}
+
+label {
+    display: block;
+    margin: 10px 0;
+    color: #777;
+    font-weight: bold;
+}
+
+input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+button {
+    margin: 20px 0 10px 0;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #003975;
+    border-radius: 10px;
+    background-color: white;
+    color: #003975;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+button:hover {
+    background-color: #003975;
+    color: white;
+}
+
+button:disabled {
+    border: 1px solid #ccc;
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+}
+
+#status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}

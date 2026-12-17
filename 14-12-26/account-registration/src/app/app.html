@@ -1,0 +1,55 @@
+<form [formGroup]="registrationForm" (ngSubmit)="register()">
+  <h3>Account Registration</h3>
+
+  <div>
+    <label for="name">Username</label>
+    <input type="text" formControlName="username">
+
+    @if (registrationForm.controls.username.hasError('spacesNotAllowed')) {
+      <p [style.color]="'red'">
+          Username cannot contain spaces.
+      </p>
+    }
+
+    <label for="mobileNumber">Mobile Number</label>
+    <input type="text" inputmode="numeric" formControlName="mobileNumber">
+
+    @if (registrationForm.controls.mobileNumber.hasError('pattern') && registrationForm.controls.mobileNumber.dirty) {
+      <p [style.color]="'red'">
+          Mobile number must be a 10-digit number and should not start with 0.
+      </p>
+    }
+
+    <label for="password">Sample Password</label>
+    <input type="password" formControlName="password">
+
+    @if (registrationForm.controls.password.hasError('minlength')) {
+      <p [style.color]="'red'">
+          Password must contain at least 6 characters.
+      </p>
+    }
+
+    <label for="confirmPassword">Confirm Sample Password</label>
+    <input type="password" formControlName="confirmPassword">
+
+    @if (registrationForm.hasError('passwordMismatch') && registrationForm.controls.confirmPassword.dirty) {
+      <p [style.color]="'red'">
+          Passwords do not match.
+      </p>
+    }
+
+    <button type="submit" [disabled]="registrationForm.invalid">Register</button>
+
+    <hr />
+
+    <div id="status">
+      <span>Form Status</span>
+      
+      @if(registrationForm.valid) {
+        <span [style.color]="'green'">VALID</span>
+      } @else {
+        <span [style.color]="'red'">INVALID</span>
+      }
+    </div>
+  </div>
+</form>

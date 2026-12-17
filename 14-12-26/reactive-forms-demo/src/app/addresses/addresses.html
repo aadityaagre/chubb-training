@@ -1,0 +1,56 @@
+<form [formGroup]="addressForm"
+      (ngSubmit)="submitForm()">
+
+    <h3>Customer Address Management</h3>
+
+    <div>
+        <label>Customer Name</label>
+        <input type="text" formControlName="name">
+
+        <label>Mobile Number</label>
+        <input type="text" formControlName="mobile_number">
+
+        <h4>Customer Addresses</h4>
+
+        <div formArrayName="addresses">
+
+            @for (address of addresses.controls; track address) {
+
+                <div>
+                    <div class="addressControls">
+                        <label>Address {{ $index + 1 }}</label>
+
+                        <button type="button"
+                                (click)="removeAddress($index)">
+                            Remove
+                        </button>
+                    </div>
+
+                    <input type="text"
+                        [formControlName]="$index">
+
+                </div>
+
+                <br>
+
+            } @empty {
+                <p>No addresses added.</p>
+            }
+        </div>
+
+        <button type="button" (click)="addAddress()">
+            Add Address
+        </button>
+
+        <button type="submit" [disabled]="addressForm.invalid">
+            Submit
+        </button>
+
+        <button type="button" (click)="addressForm.reset()">
+            Clear All
+        </button>
+
+        <p><strong>Total Addresses:</strong> {{ addresses.length }} / 5</p>
+    </div>
+
+</form>

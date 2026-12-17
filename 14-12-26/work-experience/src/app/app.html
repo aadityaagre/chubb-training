@@ -1,0 +1,49 @@
+<form [formGroup]="experienceForm" (ngSubmit)="onSubmit()">
+  <h3>Employee Work Experience</h3>
+
+  <div>
+    <label for="name">Name</label>
+    <input type="text" formControlName="name">
+
+    <label for="email">Email</label>
+    <input type="email" formControlName="email">
+
+    <div formArrayName="experiences">
+      @for(experience of experienceForm.controls.experiences.controls; track experience) {
+        <div [formGroupName]="$index" class="experience-container">
+          <div class="horiz-flex">
+            <h4>Experience {{ $index + 1 }}</h4>
+            <button type="button" (click)="removeExperience($index)">Remove</button>
+          </div>
+
+          <label for="company">Company Name</label>
+          <input type="text" formControlName="company">
+
+          <label for="designation">Designation</label>
+          <input type="text" formControlName="designation">
+
+          <div class="horiz-flex">
+            <div class="horiz-flex-item">
+              <label for="duration">Years of Experience</label>
+              <input type="number" formControlName="duration">
+            </div>
+
+            <div class="horiz-flex-item">
+              <label for="salary">Previous Salary</label>
+              <input type="number" formControlName="salary">
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <button type="button" (click)="addExperience()" id="add">+ Add Experience</button>
+
+    <hr />
+
+    <div class="horiz-flex summary"><span>Total Companies</span><span>{{ getTotalCompanies() }}</span></div>
+    <div class="horiz-flex summary"><span>Total Experience</span><span>{{ getTotalExperience() }} Years</span></div>
+
+    <button type="submit" id="submit" [disabled]="experienceForm.invalid">Submit</button>
+  </div>
+</form>
