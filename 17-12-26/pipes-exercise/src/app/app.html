@@ -1,0 +1,17 @@
+<h2>Grades Pipe</h2>
+
+@for(grade of grades; track grade) {
+  <p>{{ grade }} : {{ grade | grade }}</p>
+}
+
+<h2>File Size Pipe</h2>
+
+@for(byte of bytes; track byte) {
+  <p>{{ byte }} : {{ byte | fileSize }}</p>
+}
+
+<h2>Discount Pipe</h2>
+
+@for(price of price; track price) {
+  <p>{{ price[0] }} with {{ price[1] }}% discount : {{ price[0] | discount: price[1] }}</p>
+}

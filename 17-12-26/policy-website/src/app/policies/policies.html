@@ -1,0 +1,15 @@
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>More Details</th>
+    </tr>
+
+    @for(policy of policies; track policy.id) {
+        <tr>
+            <td>{{ policy.id }}</td>
+            <td>{{ policy.name }}</td>
+            <td><a [routerLink]="['/policy-details', policy.id]">More Details</a></td>
+        </tr>
+    }
+</table>
