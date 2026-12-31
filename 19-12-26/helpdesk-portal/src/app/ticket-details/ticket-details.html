@@ -1,0 +1,16 @@
+@if (ticket === undefined) {
+    <h3>Ticket not found.</h3>
+} @else {
+    <h3>Ticket #{{ ticket.id }}</h3>
+    <p>Issue: {{ ticket.issue }}</p>
+    <p>Department: {{ ticket.department }}</p>
+    <p>Priority: {{ ticket.priority }}</p>
+    <p>Status: <strong>{{ status() }}</strong></p>
+    
+    @if (status() === 'Open' && auth.role() === 'Admin') {
+        <button (click)="resolve(ticket.id)">Close Ticket</button>
+        <br /><br/>
+    }
+
+    <a [routerLink]="['../../tickets']">Back to Tickets</a>
+}

@@ -17,15 +17,25 @@ export class Login {
 
   login(username: string, password: string) {
 
-    if (this.auth.login(username, password)) {
+    this.errorMessage.set('');
 
-      this.router.navigate(['/payroll']);
+    this.auth.login(username, password).subscribe({
 
-    } else {
+      next: response => {
 
-      this.errorMessage.set('Invalid username or password');
+        console.log('Login successful');
 
-    }
+        this.router.navigate(['/payroll']);
+
+      },
+
+      error: err => {
+
+        this.errorMessage.set('Login failed');
+
+      }
+
+    });
 
   }
 

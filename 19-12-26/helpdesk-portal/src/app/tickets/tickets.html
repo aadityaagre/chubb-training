@@ -1,0 +1,40 @@
+<h3>Support Tickets</h3>
+
+<label for="priority">Filter by Priority: </label>
+<select id="priority" [(ngModel)]="priority">
+  <option value="All">All</option>
+  <option value="High">High</option>
+  <option value="Medium">Medium</option>
+  <option value="Low">Low</option>
+</select>
+
+<br /><br />
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Issue</th>
+            <th>Department</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (ticket of filteredTickets(); track ticket.id) {
+            <tr>
+                <td>{{ ticket.id }}</td>
+                <td>{{ ticket.issue }}</td>
+                <td>{{ ticket.department }}</td>
+                <td>{{ ticket.priority }}</td>
+                <td>{{ ticket.status }}</td>
+                <td><a [routerLink]="['../details', ticket.id]">View Details</a></td>
+            </tr>
+        } @empty {
+            <tr>
+                <td colspan="6">No tickets found.</td>
+            </tr>
+        }
+    </tbody>
+</table>
