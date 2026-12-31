@@ -1,0 +1,5 @@
+<h1>Discount Calculator</h1>
+
+<p>Price: {{ price() | currency:'INR':'symbol':'1.0-0' }}</p>
+
+<button id="calculate-discount" [disabled]="calculated()" (click)="calculateFinalPrice()">Calculate Discount</button>
