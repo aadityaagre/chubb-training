@@ -1,0 +1,41 @@
+<button (click)="loadEmployees()">Load Employees</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Salary</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    @if (employees().length > 0) {
+      @for (employee of employees(); track employee.id) {
+        <tr>
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.name }}</td>
+          <td>{{ employee.department }}</td>
+          <td>{{ employee.salary }}</td>
+          <td><button (click)="removeEmployee(employee.id)">Remove</button></td>
+        </tr>
+      }
+    } @else {
+        <tr>
+          <td colspan="5">No employees found.</td>
+        </tr>
+    }
+  </tbody>
+</table>
+
+<br /><hr /><br />
+
+<h3>Add Employee</h3>
+
+<form [formGroup]="employeeForm" (ngSubmit)="createEmployee()">
+  <input id="name" formControlName="name" placeholder="Name"/>
+  <input id="department" formControlName="department" placeholder="Department"/>
+  <input id="salary" formControlName="salary" type="number" placeholder="Salary"/>
+  <button type="submit" [disabled]="employeeForm.invalid">Add Employee</button>
+</form>

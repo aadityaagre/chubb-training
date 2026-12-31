@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "5s6YH1vYKSo=",
+  "dgSpecHash": "1E7QFYP3kLU=",
   "success": true,
   "projectFilePath": "C:\\Users\\aadit\\Desktop\\chubb-training\\28-12-26\\WebApplication4\\WebApplication4\\WebApplication4.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\aadit\\.nuget\\packages\\castle.core\\5.2.1\\castle.core.5.2.1.nupkg.sha512",
     "C:\\Users\\aadit\\.nuget\\packages\\humanizer.core\\3.0.10\\humanizer.core.3.0.10.nupkg.sha512",
     "C:\\Users\\aadit\\.nuget\\packages\\microsoft.bcl.cryptography\\9.0.21\\microsoft.bcl.cryptography.9.0.21.nupkg.sha512",
     "C:\\Users\\aadit\\.nuget\\packages\\microsoft.build.framework\\18.9.6\\microsoft.build.framework.18.9.6.nupkg.sha512",
@@ -21,6 +22,7 @@
     "C:\\Users\\aadit\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\11.0.1\\microsoft.entityframeworkcore.abstractions.11.0.1.nupkg.sha512",
     "C:\\Users\\aadit\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\11.0.1\\microsoft.entityframeworkcore.analyzers.11.0.1.nupkg.sha512",
     "C:\\Users\\aadit\\.nuget\\packages\\microsoft.entityframeworkcore.design\\11.0.1\\microsoft.entityframeworkcore.design.11.0.1.nupkg.sha512",
+    "C:\\Users\\aadit\\.nuget\\packages\\microsoft.entityframeworkcore.proxies\\11.0.1\\microsoft.entityframeworkcore.proxies.11.0.1.nupkg.sha512",
     "C:\\Users\\aadit\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\11.0.1\\microsoft.entityframeworkcore.relational.11.0.1.nupkg.sha512",
     "C:\\Users\\aadit\\.nuget\\packages\\microsoft.entityframeworkcore.sqlserver\\11.0.1\\microsoft.entityframeworkcore.sqlserver.11.0.1.nupkg.sha512",
     "C:\\Users\\aadit\\.nuget\\packages\\microsoft.entityframeworkcore.tools\\11.0.1\\microsoft.entityframeworkcore.tools.11.0.1.nupkg.sha512",

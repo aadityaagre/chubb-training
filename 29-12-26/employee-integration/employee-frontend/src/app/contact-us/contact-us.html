@@ -1,0 +1,11 @@
+<h1>Contact Us</h1>
+
+<form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+    <input id="name" formControlName="name" placeholder="Name">
+
+    <input id="email" formControlName="email" placeholder="Email">
+
+    <textarea id="message" formControlName="message" placeholder="Message"></textarea>
+
+    <button type="submit" [disabled]="contactForm.invalid">Submit</button>
+</form>
