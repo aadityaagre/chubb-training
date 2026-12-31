@@ -1,0 +1,11 @@
+﻿<h1>Recommendations</h1>
+
+@if(ViewBag.Movies != null)
+{
+    <ul>
+        @foreach (string movie in ViewBag.Movies)
+        {
+            <li>@movie</li>
+        }
+    </ul>
+}

@@ -1,0 +1,13 @@
+﻿<h1>Hotel Reservation</h1>
+
+@* <p>@TempData.Peek("Message")</p> *@
+
+<p>@TempData["Message"]</p>
+
+@{
+    TempData.Keep("Message");   
+}
+
+<p>Hotel Name: @ViewData["HotelName"]</p>
+
+<p>Room Type: @ViewBag.RoomType</p>
